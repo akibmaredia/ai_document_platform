@@ -422,8 +422,7 @@ Include a script or command that runs the eval set and outputs a readable report
 
 ```text
 ai-document-platform/
-  apps/
-    web/
+  frontend/
   backend/
     app/
       api/

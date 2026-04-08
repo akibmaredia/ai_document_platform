@@ -3,9 +3,9 @@
   "private": true,
   "packageManager": "pnpm@10.7.0",
   "scripts": {
-    "dev:web": "pnpm --dir apps/web dev",
-    "build:web": "pnpm --dir apps/web build",
-    "lint:web": "pnpm --dir apps/web lint",
-    "typecheck:web": "pnpm --dir apps/web typecheck"
+    "dev:web": "pnpm --dir frontend dev",
+    "build:web": "pnpm --dir frontend build",
+    "lint:web": "pnpm --dir frontend lint",
+    "typecheck:web": "pnpm --dir frontend typecheck"
   }
 }

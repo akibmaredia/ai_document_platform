@@ -13,13 +13,13 @@ infra-logs:
 
 install-web:
 	corepack enable
-	corepack pnpm --dir apps/web install
+	corepack pnpm --dir frontend install
 
 install-backend:
 	uv sync --project backend --extra dev
 
 web:
-	corepack pnpm --dir apps/web dev
+	corepack pnpm --dir frontend dev
 
 api:
 	uv run --project backend --extra dev uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
@@ -28,11 +28,11 @@ worker:
 	uv run --project backend --extra dev python -m app.workers.runner
 
 lint:
-	corepack pnpm --dir apps/web lint
+	corepack pnpm --dir frontend lint
 	uv run --project backend --extra dev ruff check backend/app backend/tests
 
 typecheck:
-	corepack pnpm --dir apps/web typecheck
+	corepack pnpm --dir frontend typecheck
 	uv run --project backend --extra dev mypy backend/app
 
 test:

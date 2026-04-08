@@ -6,12 +6,19 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   frontend:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: apps/web
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +34,8 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
+      - name: Build
+        run: pnpm build
 
   backend:
     runs-on: ubuntu-latest
@@ -47,3 +56,20 @@ jobs:
         run: uv run mypy app
       - name: Pytest
         run: uv run pytest tests
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker compose
+        run: docker compose config -q
+      - name: Verify required infrastructure scaffolding
+        run: |
+          test -f infra/README.md
+          test -f infra/environments/README.md
+          test -f infra/frontend/README.md
+          test -f infra/backend/README.md
+          test -f infra/data-services/README.md
+          test -f infra/observability/README.md
+          test -f infra/security/README.md
+          test -f infra/runbooks/README.md

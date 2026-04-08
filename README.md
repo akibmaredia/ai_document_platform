@@ -1,12 +1,13 @@
 # AI Document Platform
 
-This repository now contains the application scaffold described in `AI_DOCUMENT_PLATFORM_CODEX_BRIEF.md`: a monorepo with a Next.js web app, a FastAPI API, a Redis-backed worker, and local infrastructure for Postgres, Redis, and MinIO.
+This repository now contains the application scaffold described in `AI_DOCUMENT_PLATFORM_CODEX_BRIEF.md`: a monorepo with a Next.js frontend, a FastAPI API, a Redis-backed worker, and local infrastructure for Postgres, Redis, and MinIO.
 
 ## Current status
 
-- `apps/web` contains a typed Next.js shell with placeholder product routes.
+- `frontend/` contains a typed Next.js shell with placeholder product routes.
 - `backend/` contains the FastAPI bootstrap, route skeletons, settings, database wiring, and worker entrypoint.
 - `docker-compose.yml` starts the core local dependencies used by the backend.
+- `infra/` contains deployment and operations scaffolding for environments, hosting, data services, observability, security, and runbooks.
 - `.github/workflows/ci.yml` and `.pre-commit-config.yaml` establish the first pass of quality rails.
 
 The product logic is intentionally thin. The goal of this stage is to make the repo runnable and easy to extend.
@@ -15,8 +16,7 @@ The product logic is intentionally thin. The goal of this stage is to make the r
 
 ```text
 ai_document_platform/
-  apps/
-    web/
+  frontend/
   backend/
     app/
     tests/
@@ -80,6 +80,14 @@ ai_document_platform/
 - `make test`
 - `make infra-logs`
 - `make infra-down`
+
+## CI coverage
+
+The current GitHub Actions pipeline verifies:
+- frontend lint, typecheck, and build
+- backend lint, typecheck, and tests
+- Docker Compose configuration validity
+- presence of the expected infrastructure scaffolding files
 
 ## Next steps
 

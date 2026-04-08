@@ -25,8 +25,7 @@ This plan is about **foundations and scaffolding**, not the ingestion or retriev
 
 ```text
 ai-document-platform/
-  apps/
-    web/
+  frontend/
   backend/
     app/
       api/
@@ -61,7 +60,7 @@ ai-document-platform/
 ```
 
 ## Why this structure
-- `apps/web` follows common monorepo conventions and leaves room for future apps.
+- `frontend/` keeps the product-facing app explicit in a repo that currently only has one frontend surface.
 - `backend/` stays as one Python project so API and worker logic can share domain code.
 - `docs/` keeps the build brief, plans, decisions, and learning notes together.
 - `infra/` gives us a place for deployment and environment-specific assets later.
@@ -108,9 +107,10 @@ ai-document-platform/
 - root `.env.example` documenting shared environment variables
 - root `.editorconfig` and `.gitignore`
 - `README.md` with setup instructions and architecture summary
+- `infra/` scaffolding files for future deployment and operations work
 
 ### Frontend foundations
-- Next.js app in `apps/web`
+- Next.js app in `frontend/`
 - TypeScript enabled from the start
 - API base URL config
 - placeholder routes or screens for:
@@ -151,6 +151,7 @@ ai-document-platform/
 - shared:
   - `pre-commit`
   - GitHub Actions CI
+  - infrastructure validation for Docker Compose and required infra files
 
 ### Environment and configuration
 - separate local, preview, and production environment values
@@ -217,8 +218,10 @@ Deliverable:
 ### Phase 6 - quality rails
 - add backend lint, typecheck, and tests
 - add frontend lint and typecheck
+- add frontend build verification
 - add pre-commit hooks
 - add GitHub Actions CI
+- add infrastructure validation in CI
 
 Deliverable:
 - CI runs lint, typecheck, and basic tests on every push or pull request
@@ -236,7 +239,7 @@ Those belong to the feature implementation phases after the foundation is in pla
 
 ## Acceptance checklist
 - monorepo structure is created and consistent with the build brief
-- `apps/web` and `backend/` are both present
+- `frontend/` and `backend/` are both present
 - local Postgres, Redis, and MinIO can be started with one command
 - backend API starts locally
 - worker starts locally as a separate process
